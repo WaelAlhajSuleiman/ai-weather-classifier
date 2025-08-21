@@ -1,0 +1,17 @@
+import os
+from data import load_data
+from model import build_model
+
+def main():
+    data_dir = "dataset"
+    train_data, val_data = load_data(data_dir)
+    num_classes = len(train_data.class_indices)
+
+    model = build_model(num_classes=num_classes)
+    model.fit(train_data, validation_data=val_data, epochs=10)
+
+    os.makedirs("artifacts", exist_ok=True)
+    model.save("artifacts/weather_cnn.h5")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,23 @@
+import tensorflow as tf
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+import sys
+
+def evaluate(model_path, data_dir):
+    datagen = ImageDataGenerator(rescale=1./255, validation_split=0.2)
+
+    val_data = datagen.flow_from_directory(
+        data_dir,
+        target_size=(128, 128),
+        batch_size=32,
+        class_mode='categorical',
+        subset='validation'
+    )
+
+    model = tf.keras.models.load_model(model_path)
+    loss, acc = model.evaluate(val_data)
+    print(f"Validation Loss: {loss:.4f}, Accuracy: {acc:.4f}")
+
+if __name__ == "__main__":
+    model_path = "artifacts/weather_cnn.h5"
+    data_dir = "dataset"
+    evaluate(model_path, data_dir)
